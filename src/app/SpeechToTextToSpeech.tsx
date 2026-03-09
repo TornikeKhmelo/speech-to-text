@@ -126,9 +126,9 @@ export default function SpeechToTextToSpeech() {
         boxShadow: "0 25px 50px rgba(0,0,0,0.3)",
       }}
     >
-      <h2 style={{ fontSize: "1.25rem", fontWeight: 600, marginBottom: "0.5rem" }}>
+      {/* <h2 style={{ fontSize: "1.25rem", fontWeight: 600, marginBottom: "0.5rem" }}>
         Speech to Text → Text to Speech
-      </h2>
+      </h2> */}
       <p
         style={{
           fontSize: "0.9rem",
