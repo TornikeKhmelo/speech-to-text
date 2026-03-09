@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio
 
-## Getting Started
+A developer portfolio inspired by [gm-dev](https://gm-dev-rho.vercel.app/), built with **Next.js**, **TypeScript**, and **Tailwind CSS**.
 
-First, run the development server:
+## Features
+
+- **Terminal-style hero** — Code-block intro with your name and status
+- **About** — Short bio + stats (years experience, projects)
+- **Expertise** — Four focus areas (Front-End, UI/UX, State Management, Performance)
+- **Career** — Timeline of roles and companies
+- **Selected Works** — Project cards with tech tags
+- **Tech marquee** — Scrolling list of technologies
+- **Contact** — Links (email, phone, GitHub, LinkedIn) + contact form
+
+## Requirements
+
+- **Node.js >= 20.9.0** (Next.js 16 requirement). If you use Node 18, upgrade with `nvm install 20` or install from [nodejs.org](https://nodejs.org/).
+
+## Getting started
 
 ```bash
+cd portfolio
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Customize
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Hero** — Edit `src/components/Hero.tsx`: change name, tagline, and the terminal code block.
+2. **About** — Edit `src/components/About.tsx`: bio text and stats (e.g. years, project count).
+3. **Career** — Edit `src/components/Career.tsx`: replace the `jobs` array with your roles.
+4. **Projects** — Edit `src/components/Projects.tsx`: replace the `projects` array with your work.
+5. **Contact** — Edit `src/components/Contact.tsx`: update email, phone, GitHub, LinkedIn in the `links` array.  
+   The form is client-side only; hook it up to an API (e.g. Formspree, Resend) to send emails.
+6. **Metadata** — Edit `src/app/layout.tsx`: update `title` and `description`.
 
-## Learn More
+## Deploy
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deploy on [Vercel](https://vercel.com) (recommended) or any Node-compatible host. Ensure the environment uses Node 20+.
