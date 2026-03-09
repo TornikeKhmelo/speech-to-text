@@ -2,76 +2,76 @@
 
 import { useState, useEffect, useRef } from "react";
 
-declare global {
-  interface Window {
-    SpeechRecognition?: typeof SpeechRecognition;
-    webkitSpeechRecognition?: typeof SpeechRecognition;
-  }
-}
+// declare global {
+//   interface Window {
+//     SpeechRecognition?: typeof SpeechRecognition;
+//     webkitSpeechRecognition?: typeof SpeechRecognition;
+//   }
+// }
 
-const SpeechRecognitionAPI =
-  typeof window !== "undefined"
-    ? window.SpeechRecognition || window.webkitSpeechRecognition
-    : null;
+// const SpeechRecognitionAPI =
+//   typeof window !== "undefined"
+//     ? window.SpeechRecognition || window.webkitSpeechRecognition
+//     : null;
 
 export default function SpeechToTextToSpeech() {
   const [transcribedText, setTranscribedText] = useState("");
   const [isListening, setIsListening] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
-  const recognitionRef = useRef<InstanceType<NonNullable<typeof SpeechRecognitionAPI>> | null>(null);
+  // const recognitionRef = useRef<InstanceType<NonNullable<typeof SpeechRecognitionAPI>> | null>(null);
 
-  useEffect(() => {
-    if (!SpeechRecognitionAPI) return;
+  // useEffect(() => {
+  //   if (!SpeechRecognitionAPI) return;
 
-    const recognition = new SpeechRecognitionAPI();
-    recognition.continuous = true;
-    recognition.interimResults = true;
-    recognition.lang = "en-US";
+  //   const recognition = new SpeechRecognitionAPI();
+  //   recognition.continuous = true;
+  //   recognition.interimResults = true;
+  //   recognition.lang = "en-US";
 
-    recognition.onresult = (event: SpeechRecognitionEvent) => {
-      let final = "";
-      let interim = "";
-      for (let i = event.resultIndex; i < event.results.length; i++) {
-        const transcript = event.results[i][0].transcript;
-        if (event.results[i].isFinal) {
-          final += transcript;
-        } else {
-          interim += transcript;
-        }
-      }
-      if (final) {
-        setTranscribedText((prev) => (prev ? `${prev} ${final}` : final).trim());
-      }
-    };
+  //   recognition.onresult = (event: SpeechRecognitionEvent) => {
+  //     let final = "";
+  //     let interim = "";
+  //     for (let i = event.resultIndex; i < event.results.length; i++) {
+  //       const transcript = event.results[i][0].transcript;
+  //       if (event.results[i].isFinal) {
+  //         final += transcript;
+  //       } else {
+  //         interim += transcript;
+  //       }
+  //     }
+  //     if (final) {
+  //       setTranscribedText((prev) => (prev ? `${prev} ${final}` : final).trim());
+  //     }
+  //   };
 
-    recognition.onerror = (event: SpeechRecognitionErrorEvent) => {
-      console.error("Speech recognition error:", event.error);
-      setIsListening(false);
-    };
+  //   recognition.onerror = (event: SpeechRecognitionErrorEvent) => {
+  //     console.error("Speech recognition error:", event.error);
+  //     setIsListening(false);
+  //   };
 
-    recognition.onend = () => {
-      setIsListening(false);
-    };
+  //   recognition.onend = () => {
+  //     setIsListening(false);
+  //   };
 
-    recognitionRef.current = recognition;
-    return () => {
-      recognition.abort();
-      recognitionRef.current = null;
-    };
-  }, []);
+  //   recognitionRef.current = recognition;
+  //   return () => {
+  //     recognition.abort();
+  //     recognitionRef.current = null;
+  //   };
+  // }, []);
 
-  const startListening = () => {
-    if (!recognitionRef.current) return;
-    setTranscribedText("");
-    recognitionRef.current.start();
-    setIsListening(true);
-  };
+  // const startListening = () => {
+  //   if (!recognitionRef.current) return;
+  //   setTranscribedText("");
+  //   recognitionRef.current.start();
+  //   setIsListening(true);
+  // };
 
-  const stopListening = () => {
-    if (!recognitionRef.current) return;
-    recognitionRef.current.stop();
-    setIsListening(false);
-  };
+  // const stopListening = () => {
+  //   if (!recognitionRef.current) return;
+  //   recognitionRef.current.stop();
+  //   setIsListening(false);
+  // };
 
   const speakText = () => {
     if (!transcribedText || typeof window === "undefined" || !window.speechSynthesis) return;
@@ -92,7 +92,7 @@ export default function SpeechToTextToSpeech() {
 
   const isSupported =
     typeof window !== "undefined" &&
-    SpeechRecognitionAPI &&
+    // SpeechRecognitionAPI &&
     window.speechSynthesis;
 
   if (!isSupported) {
@@ -150,7 +150,7 @@ export default function SpeechToTextToSpeech() {
       >
         <button
           type="button"
-          onClick={isListening ? stopListening : startListening}
+          // onClick={isListening ? stopListening : startListening}
           style={{
             padding: "0.5rem 0.9rem",
             borderRadius: 999,
